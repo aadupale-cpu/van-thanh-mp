@@ -170,17 +170,6 @@
 
   <!-- Bottom Floating 360° Compass & Zoom Dock -->
   <footer class="fixed bottom-2.5 sm:bottom-3 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 text-xs max-w-[calc(100vw-16px)] overflow-x-auto no-scrollbar">
-    <!-- Mobile-only Studio & Telemetry Drawer Toggles -->
-    <button type="button" id="btnMobileStudio" class="md:hidden kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 shrink-0" title="Open Site Palette & Planned Features">
-      <i data-lucide="layers" class="w-3.5 h-3.5" style="color: var(--gold);"></i>
-      <span>Studio</span>
-    </button>
-    <button type="button" id="btnMobileTelemetry" class="lg:hidden kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 shrink-0" title="Open Telemetry & Inspector">
-      <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" style="color: var(--jade);"></i>
-      <span>Inspect</span>
-    </button>
-    <div class="lg:hidden w-px h-4 mx-0.5 shrink-0" style="background: var(--glass-border);"></div>
-
     <button type="button" id="snapN" class="hidden sm:inline-flex kintsugi-btn rounded-full px-2 py-1 text-[10px] font-semibold" title="View from North">N</button>
     <button type="button" id="snapE" class="hidden sm:inline-flex kintsugi-btn rounded-full px-2 py-1 text-[10px] font-semibold" title="View from East">E</button>
     <button type="button" id="snapS" class="hidden sm:inline-flex kintsugi-btn rounded-full px-2 py-1 text-[10px] font-semibold" title="View from South">S</button>
@@ -195,6 +184,16 @@
     </button>
     <button type="button" id="btnResetCam" class="kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-medium shrink-0" title="Center Camera">Center</button>
   </footer>
+
+  <!-- Mobile-only Studio & Telemetry Drawer Toggles -->
+  <button type="button" id="btnMobileStudio" class="md:hidden kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 shrink-0" title="Open Site Palette & Planned Features">
+    <i data-lucide="layers" class="w-3.5 h-3.5" style="color: var(--gold);"></i>
+    <span>Studio</span>
+  </button>
+  <button type="button" id="btnMobileTelemetry" class="lg:hidden kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 shrink-0" title="Open Telemetry & Inspector">
+    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" style="color: var(--jade);"></i>
+    <span>Inspect</span>
+  </button>
 
   <!-- Screen-Anchored Floating Track Summary Card (Stays fixed in state & position when view changes) -->
   <div id="floatingTrackCard" class="fixed z-40 hidden w-72 sm:w-80 max-w-[calc(100vw-24px)] glass-panel rounded-2xl p-3.5 shadow-2xl pointer-events-auto" role="dialog" aria-label="Planned Feature Track Summary">
