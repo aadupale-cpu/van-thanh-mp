@@ -312,6 +312,7 @@
       right: auto !important;
       bottom: auto !important;
     }
+    .card-dragged#presenterDock { transform: none !important; }
     #presenterDock {
       bottom: max(8px, env(safe-area-inset-bottom)) !important;
       z-index: 45;

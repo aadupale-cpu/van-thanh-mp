@@ -2359,7 +2359,7 @@ export function initPlanner() {
         floatingTrackCard.classList.add('hidden');
       });
 
-      function makeCardDraggable(card, handle) {
+      function makeCardDraggable(card, handle, allowButtonHandle = false) {
         let drag = null;
 
         function setPosition(left, top) {
@@ -2375,7 +2375,7 @@ export function initPlanner() {
 
         handle.addEventListener('pointerdown', (event) => {
           if (!event.isPrimary || event.button !== 0) return;
-          if (event.target instanceof Element && event.target.closest('button')) return;
+          if (!allowButtonHandle && event.target instanceof Element && event.target.closest('button')) return;
 
           const rect = card.getBoundingClientRect();
           drag = {
@@ -2418,6 +2418,11 @@ export function initPlanner() {
       makeCardDraggable(
         document.getElementById('presenterCard'),
         document.getElementById('presenterCardDragHandle')
+      );
+      makeCardDraggable(
+        document.getElementById('presenterDock'),
+        document.getElementById('presenterDockDragHandle'),
+        true
       );
 
       // ================= POINTER & MULTI-TOUCH 360° ORBIT CONTROLS =================
