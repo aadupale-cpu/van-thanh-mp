@@ -299,13 +299,34 @@
       background: linear-gradient(90deg, #e5c158, #6eb891);
     }
     .pres-dot.done { background: rgba(212, 175, 55, 0.55); }
+    .card-drag-handle {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .card-being-dragged .card-drag-handle { cursor: grabbing; }
+    .card-dragged {
+      left: var(--drag-left) !important;
+      top: var(--drag-top) !important;
+      right: auto !important;
+      bottom: auto !important;
+    }
+    #presenterDock {
+      bottom: max(8px, env(safe-area-inset-bottom)) !important;
+      z-index: 45;
+      max-width: calc(100vw - 16px);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
     @media (max-width: 767px) {
       #presenterCard {
         left: 10px !important;
         right: 10px !important;
         width: auto !important;
-        bottom: 68px !important;
-        max-height: 44vh;
+        top: 58px !important;
+        bottom: auto !important;
+        max-height: min(46dvh, 360px) !important;
       }
       #presenterCard.mobile-collapsed #presCardBody { display: none; }
     }
@@ -369,9 +390,10 @@
       #presenterCard {
         left: 8px !important;
         right: auto !important;
-        bottom: 48px !important;
+        top: 56px !important;
+        bottom: auto !important;
         width: min(42vw, 360px) !important;
-        max-height: calc(100dvh - 112px) !important;
+        max-height: min(56dvh, 480px) !important;
       }
       #presenterHud > .fixed { top: 6px; }
       #presenterHud > .fixed:first-child { left: 8px; }
@@ -443,6 +465,8 @@
         opacity: 1;
         pointer-events: auto;
       }
+      #btnTogglePresCardMobile { display: flex !important; }
+      #presenterCard { max-height: min(54dvh, 520px) !important; }
 
       footer {
         max-width: calc(100vw - 24px) !important;
@@ -507,8 +531,9 @@
       #presenterCard {
         left: 8px !important;
         right: auto !important;
-        bottom: 52px !important;
+        top: 64px !important;
+        bottom: auto !important;
         width: min(38vw, 360px) !important;
-        max-height: calc(100dvh - 120px) !important;
+        max-height: min(58dvh, 480px) !important;
       }
     }

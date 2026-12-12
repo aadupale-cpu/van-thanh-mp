@@ -198,7 +198,7 @@
 
   <!-- Screen-Anchored Floating Track Summary Card (Stays fixed in state & position when view changes) -->
   <div id="floatingTrackCard" class="fixed z-40 hidden w-72 sm:w-80 max-w-[calc(100vw-24px)] glass-panel rounded-2xl p-3.5 shadow-2xl pointer-events-auto" role="dialog" aria-label="Planned Feature Track Summary">
-    <div class="flex items-start justify-between gap-2 pb-2 border-b" style="border-color: var(--glass-border);">
+    <div id="floatingTrackCardDragHandle" class="card-drag-handle flex items-start justify-between gap-2 pb-2 border-b" style="border-color: var(--glass-border);" title="Drag to move">
       <div class="min-w-0">
         <div id="ftcBadge" class="text-[10px] uppercase tracking-widest font-bold" style="color: var(--gold);">Track Summary</div>
         <div id="ftcTitle" class="font-serif-jp text-sm font-bold leading-snug mt-0.5">Feature Name</div>
@@ -251,9 +251,9 @@
       </button>
     </div>
 
-    <!-- Bottom-Left Narrative & Soft Visual Cue Blocks Card -->
-    <aside id="presenterCard" class="fixed left-3 bottom-16 w-80 sm:w-96 glass-panel rounded-2xl p-3.5 pointer-events-auto flex flex-col max-h-[calc(100vh-10.5rem)] overflow-hidden">
-      <div class="flex items-start justify-between gap-2 pb-2 border-b" style="border-color: var(--glass-border);">
+    <!-- Draggable Presenter Guide Card -->
+    <aside id="presenterCard" class="fixed left-3 top-16 w-80 sm:w-96 glass-panel rounded-2xl p-3.5 pointer-events-auto flex flex-col max-h-[calc(100vh-10.5rem)] overflow-hidden">
+      <div id="presenterCardDragHandle" class="card-drag-handle flex items-start justify-between gap-2 pb-2 border-b" style="border-color: var(--glass-border);" title="Drag to move">
         <div class="min-w-0">
           <div id="presBadge" class="text-[10px] uppercase tracking-widest font-bold" style="color: var(--gold);">Stop 1 of 9 · Baseline</div>
           <h2 id="presTitle" class="font-serif-jp text-sm sm:text-base font-bold leading-snug mt-0.5">Estate Overview &amp; Baseline Reality</h2>

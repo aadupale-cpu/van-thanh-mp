@@ -2339,6 +2339,7 @@ export function initPlanner() {
           `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium border" style="border-color: var(--glass-border); background: rgba(255,255,255,0.06); color: var(--ink-primary);">${sp}</span>`
         ).join('');
 
+        floatingTrackCard.classList.remove('card-dragged');
         floatingTrackCard.classList.remove('hidden');
         // Measure card and position right above clicked spot, clamped cleanly inside viewport
         const cw = floatingTrackCard.offsetWidth || 300;
@@ -2357,6 +2358,67 @@ export function initPlanner() {
       document.getElementById('btnCloseFloatingCard').addEventListener('click', () => {
         floatingTrackCard.classList.add('hidden');
       });
+
+      function makeCardDraggable(card, handle) {
+        let drag = null;
+
+        function setPosition(left, top) {
+          const rect = card.getBoundingClientRect();
+          const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+          const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+          const x = Math.max(8, Math.min(maxLeft, left));
+          const y = Math.max(8, Math.min(maxTop, top));
+          card.style.setProperty('--drag-left', `${x}px`);
+          card.style.setProperty('--drag-top', `${y}px`);
+          card.classList.add('card-dragged');
+        }
+
+        handle.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          if (event.target instanceof Element && event.target.closest('button')) return;
+
+          const rect = card.getBoundingClientRect();
+          drag = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            left: rect.left,
+            top: rect.top
+          };
+          handle.setPointerCapture(event.pointerId);
+          card.classList.add('card-being-dragged');
+          event.preventDefault();
+        });
+
+        handle.addEventListener('pointermove', (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          setPosition(
+            drag.left + event.clientX - drag.startX,
+            drag.top + event.clientY - drag.startY
+          );
+          event.preventDefault();
+        });
+
+        const stopDragging = (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          drag = null;
+          card.classList.remove('card-being-dragged');
+        };
+        handle.addEventListener('pointerup', stopDragging);
+        handle.addEventListener('pointercancel', stopDragging);
+
+        window.addEventListener('resize', () => {
+          if (!card.classList.contains('card-dragged') || card.classList.contains('hidden')) return;
+          const rect = card.getBoundingClientRect();
+          setPosition(rect.left, rect.top);
+        });
+      }
+
+      makeCardDraggable(floatingTrackCard, document.getElementById('floatingTrackCardDragHandle'));
+      makeCardDraggable(
+        document.getElementById('presenterCard'),
+        document.getElementById('presenterCardDragHandle')
+      );
 
       // ================= POINTER & MULTI-TOUCH 360° ORBIT CONTROLS =================
       const activePointers = new Map();
