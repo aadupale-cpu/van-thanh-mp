@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createIcons, icons } from 'lucide';
 import { PRESENTER_AUDIO_URLS } from '../data/presenterAudio.js';
+import { parseSavedPlannerState } from './savedPlannerState.js';
 
 let _initialized = false;
 
@@ -3830,17 +3831,14 @@ export function initPlanner() {
       createIcons({ icons });
       let restored = false;
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
-            state.items = parsed.items;
-            state.plannedActive = Object.assign(state.plannedActive, parsed.plannedActive || {});
-            state.lightTheme = !!parsed.lightTheme;
-            document.body.classList.toggle('washi-light', state.lightTheme);
-            document.getElementById('themeLabel').textContent = state.lightTheme ? 'Sumi' : 'Washi';
-            restored = true;
-          }
+        const parsed = parseSavedPlannerState(localStorage.getItem(STORAGE_KEY));
+        if (parsed) {
+          state.items = parsed.items;
+          state.plannedActive = Object.assign(state.plannedActive, parsed.plannedActive || {});
+          state.lightTheme = !!parsed.lightTheme;
+          document.body.classList.toggle('washi-light', state.lightTheme);
+          document.getElementById('themeLabel').textContent = state.lightTheme ? 'Sumi' : 'Washi';
+          restored = true;
         }
       } catch (e) {}
 
