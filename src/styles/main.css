@@ -319,6 +319,9 @@
       overflow-x: auto;
       overscroll-behavior-x: contain;
     }
+    #presenterDock.dock-compact .presenter-dock-extra {
+      display: none !important;
+    }
     @media (max-width: 767px) {
       #presenterCard {
         left: 10px !important;

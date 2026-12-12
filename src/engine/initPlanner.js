@@ -3515,15 +3515,33 @@ export function initPlanner() {
         }
       }
 
+      const presenterCardElement = document.getElementById('presenterCard');
+      const presenterDock = document.getElementById('presenterDock');
+      const presenterGuideToggle = document.getElementById('btnTogglePresenterGuide');
+      const presenterControlsToggle = document.getElementById('btnTogglePresenterControls');
+
+      function setPresenterGuideVisible(visible) {
+        presenterCardElement.classList.toggle('hidden', !visible);
+        presenterGuideToggle.classList.toggle('active', visible);
+        presenterGuideToggle.setAttribute('aria-pressed', String(visible));
+        if (visible) presenterCardElement.classList.remove('mobile-collapsed');
+      }
+
       function startPresenterMode() {
         ensureWebAudioCtx();
         if (pres.active) return;
+        const compact = window.innerWidth <= 1199 || window.matchMedia('(pointer: coarse)').matches;
         pres.active = true;
         pres.savedTracks = Object.assign({}, state.plannedActive);
         pres.savedCam = { panX: cam.targetPanX, panZ: cam.targetPanZ, az: cam.targetAz, polar: cam.targetPolar, zoom: cam.targetZoom };
         pres.savedShowPins = state.showPins;
         closeMobileDrawers();
         setTool('orbit');
+        setPresenterGuideVisible(!compact);
+        presenterDock.classList.toggle('dock-compact', compact);
+        presenterControlsToggle.classList.toggle('active', !compact);
+        presenterControlsToggle.setAttribute('aria-expanded', String(!compact));
+        presenterControlsToggle.textContent = compact ? 'More' : 'Less';
         document.body.classList.add('presenter-mode');
         document.getElementById('presenterHud').classList.remove('hidden');
         document.getElementById('btnPresPins').classList.toggle('active', state.showPins);
@@ -3602,6 +3620,16 @@ export function initPlanner() {
       document.getElementById('btnExitPresenter').addEventListener('click', exitPresenterMode);
       document.getElementById('btnPresPrev').addEventListener('click', () => goToPresenterStop(pres.stopIdx - 1, true));
       document.getElementById('btnPresNext').addEventListener('click', () => goToPresenterStop(pres.stopIdx + 1, true));
+      presenterGuideToggle.addEventListener('click', () => {
+        setPresenterGuideVisible(presenterCardElement.classList.contains('hidden'));
+      });
+      presenterControlsToggle.addEventListener('click', () => {
+        const compact = !presenterDock.classList.contains('dock-compact');
+        presenterDock.classList.toggle('dock-compact', compact);
+        presenterControlsToggle.classList.toggle('active', !compact);
+        presenterControlsToggle.setAttribute('aria-expanded', String(!compact));
+        presenterControlsToggle.textContent = compact ? 'More' : 'Less';
+      });
 
       document.getElementById('btnPresPlayPause').addEventListener('click', () => {
         ensureWebAudioCtx();

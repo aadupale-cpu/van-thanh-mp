@@ -300,27 +300,29 @@
       </button>
 
       <!-- Live Audio Scrubber -->
-      <div class="hidden sm:flex items-center gap-2 min-w-[125px] md:min-w-[160px]">
+      <div class="presenter-dock-extra hidden sm:flex items-center gap-2 min-w-[125px] md:min-w-[160px]">
         <div id="presScrubTrack" class="flex-1 h-1.5 rounded-full overflow-hidden cursor-pointer" style="background: rgba(255,255,255,0.14);" title="Seek Narration">
           <div id="presScrubFill" class="h-full rounded-full transition-all duration-100" style="width: 0%; background: linear-gradient(90deg, #e5c158, #6eb891);"></div>
         </div>
         <span id="presTimeReadout" class="text-[10px] tabular-nums shrink-0" style="color: var(--ink-muted);">0:00</span>
       </div>
 
-      <div class="hidden md:block w-px h-4 shrink-0" style="background: var(--glass-border);"></div>
+      <div class="presenter-dock-extra hidden md:block w-px h-4 shrink-0" style="background: var(--glass-border);"></div>
 
       <!-- 9-Stop Progress Dots -->
-      <div id="presDots" class="hidden md:flex items-center gap-1.5 shrink-0"></div>
+      <div id="presDots" class="presenter-dock-extra hidden md:flex items-center gap-1.5 shrink-0"></div>
 
-      <div class="w-px h-4 shrink-0" style="background: var(--glass-border);"></div>
+      <div class="presenter-dock-extra w-px h-4 shrink-0" style="background: var(--glass-border);"></div>
 
-      <button type="button" id="btnPresAuto" class="kintsugi-btn active rounded-full px-2.5 py-1 text-[11px] font-medium shrink-0" title="Auto-Advance Stops on Audio End">Auto</button>
-      <button type="button" id="btnPresMute" class="kintsugi-btn rounded-full w-7 h-7 flex items-center justify-center shrink-0" title="Mute / Unmute (M)">
+      <button type="button" id="btnPresAuto" class="presenter-dock-extra kintsugi-btn active rounded-full px-2.5 py-1 text-[11px] font-medium shrink-0" title="Auto-Advance Stops on Audio End">Auto</button>
+      <button type="button" id="btnPresMute" class="presenter-dock-extra kintsugi-btn rounded-full w-7 h-7 flex items-center justify-center shrink-0" title="Mute / Unmute (M)">
         <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
       </button>
-      <button type="button" id="btnPresRecenter" class="kintsugi-btn rounded-full w-7 h-7 flex items-center justify-center shrink-0" title="Re-Center Current Stop">
+      <button type="button" id="btnPresRecenter" class="presenter-dock-extra kintsugi-btn rounded-full w-7 h-7 flex items-center justify-center shrink-0" title="Re-Center Current Stop">
         <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
       </button>
+      <button type="button" id="btnTogglePresenterGuide" class="kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-medium shrink-0" aria-pressed="true" title="Show or hide presenter guide">Guide</button>
+      <button type="button" id="btnTogglePresenterControls" class="kintsugi-btn rounded-full px-2.5 py-1 text-[11px] font-medium shrink-0" aria-expanded="true" title="Show more player controls">More</button>
     </div>
   </div>
 
