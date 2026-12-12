@@ -2422,7 +2422,8 @@ export function initPlanner() {
         document.getElementById('presenterCard'),
         document.getElementById('presenterCardDragHandle')
       );
-      makeCardDraggable(presenterDock, presenterDock);
+      const presenterDockElement = document.getElementById('presenterDock');
+      makeCardDraggable(presenterDockElement, presenterDockElement);
 
       // ================= POINTER & MULTI-TOUCH 360° ORBIT CONTROLS =================
       const activePointers = new Map();
