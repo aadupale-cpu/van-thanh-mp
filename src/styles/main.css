@@ -319,7 +319,9 @@
       max-width: calc(100vw - 16px);
       overflow-x: auto;
       overscroll-behavior-x: contain;
+      cursor: grab;
     }
+    #presenterDock.card-being-dragged { cursor: grabbing; }
     #presenterDock.dock-compact .presenter-dock-extra {
       display: none !important;
     }
